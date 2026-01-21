@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --app-bg-light: #f8fafc;
+  --app-bg-dark: #0b1120;
+  --app-bg: var(--app-bg-light);
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #111827;
+  --card-bg: var(--card-bg-light);
+  --ui-one-light: #2563eb;
+  --ui-one-dark: #3b82f6;
+  --ui-one: var(--ui-one-light);
+  --ui-two-light: #0f766e;
+  --ui-two-dark: #14b8a6;
+  --ui-two: var(--ui-two-light);
+  --text-one-light: #0f172a;
+  --text-one-dark: #e2e8f0;
+  --text-one: var(--text-one-light);
+  --text-two-light: #475569;
+  --text-two-dark: #94a3b8;
+  --text-two: var(--text-two-light);
+  --background: var(--app-bg);
+  --foreground: var(--text-one);
+
+  --type-display-size: 40px;
+  --type-display-leading: 1.1;
+  --type-display-weight: 650;
+  --type-title-size: 28px;
+  --type-title-leading: 1.2;
+  --type-title-weight: 650;
+  --type-subtitle-size: 18px;
+  --type-subtitle-leading: 1.4;
+  --type-subtitle-weight: 550;
+  --type-body-size: 16px;
+  --type-body-leading: 1.6;
+  --type-body-weight: 450;
+  --type-label-size: 14px;
+  --type-label-leading: 1.2;
+  --type-label-weight: 600;
+  --type-caption-size: 12px;
+  --type-caption-leading: 1.3;
+  --type-caption-weight: 550;
+  --type-code-size: 13px;
+  --type-code-leading: 1.5;
+  --type-code-weight: 500;
+
+  --radius-card: 20px;
+  --radius-button: 999px;
+  --radius-input: 14px;
+  --radius-chip: 999px;
+  --radius-modal: 28px;
+  --radius-image: 20px;
+
+  --space-page: 28px;
+  --space-panel: 22px;
+  --space-stack: 14px;
+  --space-inline: 12px;
+  --space-grid: 16px;
+  --space-control: 12px;
+
+  --shadow-surface-light: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px
+    rgb(0 0 0 / 0.04);
+  --shadow-surface-dark: 0 1px 2px rgb(0 0 0 / 0.55), 0 1px 1px
+    rgb(0 0 0 / 0.45);
+  --shadow-surface: var(--shadow-surface-light);
+  --shadow-float-light: 0 12px 30px rgb(0 0 0 / 0.12), 0 2px 8px
+    rgb(0 0 0 / 0.06);
+  --shadow-float-dark: 0 12px 30px rgb(0 0 0 / 0.65), 0 2px 10px
+    rgb(0 0 0 / 0.45);
+  --shadow-float: var(--shadow-float-light);
+  --shadow-modal-light: 0 24px 70px rgb(0 0 0 / 0.18);
+  --shadow-modal-dark: 0 24px 70px rgb(0 0 0 / 0.75);
+  --shadow-modal: var(--shadow-modal-light);
+  --shadow-focus-light: 0 0 0 4px
+    color-mix(in oklab, var(--ui-two) 35%, transparent);
+  --shadow-focus-dark: 0 0 0 4px
+    color-mix(in oklab, var(--ui-two) 40%, transparent);
+  --shadow-focus: var(--shadow-focus-light);
+  --shadow-inset-light: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --shadow-inset-dark: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --shadow-inset: var(--shadow-inset-light);
+
+  --border-width-default: 1px;
+  --border-width-muted: 1px;
+  --border-width-strong: 1px;
+  --border-width-focus: 2px;
+  --border-width-input: 1px;
+  --border-default-light: #cbd5e1;
+  --border-default-dark: #334155;
+  --border-default: var(--border-default-light);
+  --border-muted-light: #e2e8f0;
+  --border-muted-dark: #1f2937;
+  --border-muted: var(--border-muted-light);
+  --border-strong-light: #94a3b8;
+  --border-strong-dark: #475569;
+  --border-strong: var(--border-strong-light);
+  --border-input-light: #cbd5e1;
+  --border-input-dark: #334155;
+  --border-input: var(--border-input-light);
+  --border-focus: var(--ui-two);
+
+  --motion-duration-in: 220ms;
+  --motion-ease-in: cubic-bezier(0, 0, 0.2, 1);
+  --motion-duration-out: 180ms;
+  --motion-ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --motion-duration-hover: 150ms;
+  --motion-ease-hover: cubic-bezier(0, 0, 0.2, 1);
+  --motion-duration-press: 90ms;
+  --motion-ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-layout: 250ms;
+  --motion-ease-layout: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-duration-progress: 900ms;
+  --motion-ease-progress: linear;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-app-bg: var(--app-bg);
+  --color-card-bg: var(--card-bg);
+  --color-ui-one: var(--ui-one);
+  --color-ui-two: var(--ui-two);
+  --color-text-one: var(--text-one);
+  --color-text-two: var(--text-two);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="dark"] {
+  --app-bg: var(--app-bg-dark);
+  --card-bg: var(--card-bg-dark);
+  --ui-one: var(--ui-one-dark);
+  --ui-two: var(--ui-two-dark);
+  --text-one: var(--text-one-dark);
+  --text-two: var(--text-two-dark);
+
+  --shadow-surface: var(--shadow-surface-dark);
+  --shadow-float: var(--shadow-float-dark);
+  --shadow-modal: var(--shadow-modal-dark);
+  --shadow-focus: var(--shadow-focus-dark);
+  --shadow-inset: var(--shadow-inset-dark);
+
+  --border-default: var(--border-default-dark);
+  --border-muted: var(--border-muted-dark);
+  --border-strong: var(--border-strong-dark);
+  --border-input: var(--border-input-dark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app-bg);
+  color: var(--text-one);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: inline-flex;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
